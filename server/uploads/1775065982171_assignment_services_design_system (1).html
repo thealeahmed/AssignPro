@@ -1,0 +1,718 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --brand-primary:#1A3C5E;
+    --brand-secondary:#2A6496;
+    --brand-accent:#F4A261;
+    --brand-light:#EAF4FF;
+    --brand-success:#2D9B6F;
+    --brand-danger:#C0392B;
+    --brand-warning:#E67E22;
+    --brand-gray-100:#F7F8FA;
+    --brand-gray-200:#E8ECF0;
+    --brand-gray-400:#A0ADB8;
+    --brand-gray-600:#5C6B7A;
+    --brand-gray-800:#1E2A35;
+    --radius-sm:6px;
+    --radius-md:10px;
+    --radius-lg:16px;
+    --radius-xl:24px;
+    --shadow-sm:0 1px 4px rgba(26,60,94,0.10);
+    --shadow-md:0 4px 16px rgba(26,60,94,0.13);
+    --shadow-lg:0 8px 32px rgba(26,60,94,0.16);
+  }
+  body{font-family:'DM Sans',sans-serif;color:var(--brand-gray-800);background:#F0F4F8}
+
+  .nav{display:flex;gap:6px;flex-wrap:wrap;padding:16px 0 0;background:transparent;position:sticky;top:0;z-index:100;background:#F0F4F8;padding-bottom:8px}
+  .nav button{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border-radius:100px;border:1.5px solid var(--brand-gray-200);background:#fff;color:var(--brand-gray-600);cursor:pointer;transition:all .2s}
+  .nav button.active,.nav button:hover{background:var(--brand-primary);color:#fff;border-color:var(--brand-primary)}
+
+  .section{display:none;animation:fadeIn .3s ease}
+  .section.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .page-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--brand-primary);margin:20px 0 4px}
+  .page-sub{font-size:14px;color:var(--brand-gray-600);margin-bottom:24px}
+
+  .section-label{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-gray-400);margin:28px 0 12px}
+
+  .card{background:#fff;border-radius:var(--radius-lg);padding:20px 24px;box-shadow:var(--shadow-sm);margin-bottom:16px}
+
+  /* COLOR SWATCHES */
+  .swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+  .swatch{border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm)}
+  .swatch-color{height:72px}
+  .swatch-info{padding:8px 10px;background:#fff}
+  .swatch-name{font-size:12px;font-weight:500;color:var(--brand-gray-800)}
+  .swatch-hex{font-size:11px;color:var(--brand-gray-400);font-family:monospace}
+  .swatch-use{font-size:10px;color:var(--brand-gray-400);margin-top:2px}
+
+  /* TYPOGRAPHY */
+  .type-sample{padding:12px 0;border-bottom:1px solid var(--brand-gray-200)}
+  .type-sample:last-child{border:none}
+  .type-meta{font-size:11px;color:var(--brand-gray-400);margin-top:4px;font-family:monospace}
+
+  /* BUTTONS */
+  .btn-grid{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 0}
+  .btn{font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary{background:var(--brand-primary);color:#fff;padding:11px 24px;border-radius:var(--radius-md);font-size:14px;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--brand-secondary);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+  .btn-secondary{background:#fff;color:var(--brand-primary);padding:10px 22px;border-radius:var(--radius-md);font-size:14px;border:1.5px solid var(--brand-primary)}
+  .btn-secondary:hover{background:var(--brand-light)}
+  .btn-accent{background:var(--brand-accent);color:#fff;padding:11px 24px;border-radius:var(--radius-md);font-size:14px;box-shadow:var(--shadow-sm)}
+  .btn-accent:hover{background:#e8943a;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--brand-gray-600);padding:10px 20px;border-radius:var(--radius-md);font-size:14px;border:1.5px solid var(--brand-gray-200)}
+  .btn-ghost:hover{background:var(--brand-gray-100);color:var(--brand-primary)}
+  .btn-danger{background:var(--brand-danger);color:#fff;padding:11px 24px;border-radius:var(--radius-md);font-size:14px}
+  .btn-danger:hover{background:#a93226}
+  .btn-sm{padding:6px 14px;font-size:12px;border-radius:var(--radius-sm)}
+  .btn-lg{padding:14px 32px;font-size:16px;border-radius:var(--radius-lg)}
+  .btn-pill{border-radius:100px}
+  .btn-icon{width:40px;height:40px;padding:0;justify-content:center;border-radius:var(--radius-md);background:var(--brand-light);color:var(--brand-primary);border:1.5px solid var(--brand-gray-200)}
+
+  /* CARDS */
+  .service-card{background:#fff;border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm);border:1.5px solid transparent;transition:all .25s;cursor:pointer}
+  .service-card:hover{border-color:var(--brand-primary);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+  .service-card .icon-box{width:44px;height:44px;border-radius:var(--radius-md);background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+  .service-card h3{font-size:15px;font-weight:500;color:var(--brand-gray-800);margin-bottom:6px}
+  .service-card p{font-size:13px;color:var(--brand-gray-600);line-height:1.5}
+  .service-card .price{margin-top:12px;font-weight:500;color:var(--brand-primary);font-size:14px}
+
+  .order-card{background:#fff;border-radius:var(--radius-lg);padding:16px 20px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:14px;transition:all .2s}
+  .order-card:hover{box-shadow:var(--shadow-md)}
+  .order-card .avatar{width:42px;height:42px;border-radius:50%;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;color:var(--brand-primary);flex-shrink:0}
+  .order-card .info{flex:1;min-width:0}
+  .order-card .title{font-size:14px;font-weight:500;color:var(--brand-gray-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .order-card .meta{font-size:12px;color:var(--brand-gray-400);margin-top:2px}
+
+  .badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;display:inline-block}
+  .badge-success{background:#D4F4E8;color:#1A6B45}
+  .badge-warning{background:#FEF0D9;color:#9A5B00}
+  .badge-info{background:#D6EBF7;color:#0D5C8B}
+  .badge-danger{background:#FAD7D5;color:#8B1A1A}
+
+  .stat-card{background:#fff;border-radius:var(--radius-lg);padding:18px 20px;box-shadow:var(--shadow-sm)}
+  .stat-card .stat-label{font-size:12px;color:var(--brand-gray-400);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+  .stat-card .stat-val{font-size:26px;font-weight:600;color:var(--brand-primary);font-family:'Playfair Display',serif;margin:4px 0}
+  .stat-card .stat-change{font-size:12px;color:var(--brand-success)}
+
+  /* FORMS */
+  .form-group{margin-bottom:18px}
+  .form-label{font-size:13px;font-weight:500;color:var(--brand-gray-600);margin-bottom:6px;display:block}
+  .form-input{width:100%;padding:10px 14px;border-radius:var(--radius-md);border:1.5px solid var(--brand-gray-200);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--brand-gray-800);background:#fff;transition:all .2s;outline:none}
+  .form-input:focus{border-color:var(--brand-primary);box-shadow:0 0 0 3px rgba(26,60,94,0.08)}
+  .form-input::placeholder{color:var(--brand-gray-400)}
+  .form-hint{font-size:11px;color:var(--brand-gray-400);margin-top:4px}
+  .form-error{font-size:11px;color:var(--brand-danger);margin-top:4px}
+  .form-input.error{border-color:var(--brand-danger)}
+
+  /* AUTH PAGES */
+  .auth-wrap{background:var(--brand-gray-100);border-radius:var(--radius-xl);padding:24px;display:flex;gap:20px;align-items:flex-start}
+  .auth-side{background:var(--brand-primary);border-radius:var(--radius-lg);padding:28px 24px;flex:0 0 200px;color:#fff;min-height:400px;display:flex;flex-direction:column;justify-content:space-between}
+  .auth-side h2{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px}
+  .auth-side p{font-size:12px;opacity:.7;line-height:1.6}
+  .auth-side .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-accent);display:inline-block;margin-right:6px}
+  .auth-side .feature{display:flex;align-items:center;font-size:12px;margin-bottom:10px;opacity:.85}
+  .auth-form{flex:1;background:#fff;border-radius:var(--radius-lg);padding:28px 24px;box-shadow:var(--shadow-sm)}
+  .auth-form h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--brand-primary);margin-bottom:4px}
+  .auth-form p{font-size:13px;color:var(--brand-gray-400);margin-bottom:20px}
+  .auth-divider{text-align:center;position:relative;margin:16px 0;font-size:12px;color:var(--brand-gray-400)}
+  .auth-divider::before,.auth-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--brand-gray-200)}
+  .auth-divider::before{left:0}
+  .auth-divider::after{right:0}
+  .social-btn{width:100%;padding:10px;border-radius:var(--radius-md);border:1.5px solid var(--brand-gray-200);background:#fff;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--brand-gray-600);cursor:pointer;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+  .social-btn:hover{background:var(--brand-gray-100);border-color:var(--brand-gray-400)}
+  .link{color:var(--brand-primary);font-size:13px;text-decoration:none;font-weight:500}
+
+  /* NAVBAR */
+  .site-nav{background:#fff;border-radius:var(--radius-lg);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm);margin-bottom:12px}
+  .logo{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--brand-primary)}
+  .logo span{color:var(--brand-accent)}
+  .nav-links{display:flex;gap:20px;list-style:none}
+  .nav-links a{font-size:13px;color:var(--brand-gray-600);text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--brand-primary)}
+  .nav-right{display:flex;align-items:center;gap:10px}
+
+  /* USER MENU */
+  .user-menu{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:8px;width:200px;border:1.5px solid var(--brand-gray-200)}
+  .user-menu-header{padding:10px 12px 10px;border-bottom:1px solid var(--brand-gray-200);margin-bottom:4px}
+  .user-menu-name{font-size:13px;font-weight:500;color:var(--brand-gray-800)}
+  .user-menu-email{font-size:11px;color:var(--brand-gray-400);margin-top:1px}
+  .menu-item{padding:8px 12px;border-radius:var(--radius-sm);font-size:13px;color:var(--brand-gray-600);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s}
+  .menu-item:hover{background:var(--brand-gray-100);color:var(--brand-primary)}
+  .menu-item.danger{color:var(--brand-danger)}
+  .menu-item.danger:hover{background:#FAD7D5}
+  .menu-sep{height:1px;background:var(--brand-gray-200);margin:4px 0}
+
+  /* SPACING */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+  .code-block{background:var(--brand-gray-800);color:#a8d8a8;padding:14px 16px;border-radius:var(--radius-md);font-family:monospace;font-size:12px;line-height:1.7;margin:12px 0;overflow-x:auto}
+  .code-block .kw{color:#89d4f5}
+  .code-block .str{color:#f9a87c}
+  .code-block .cm{color:#6d8a6d}
+
+  .spec-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--brand-gray-200);font-size:13px}
+  .spec-row:last-child{border:none}
+  .spec-key{color:var(--brand-gray-400)}
+  .spec-val{font-weight:500;color:var(--brand-gray-800);font-family:monospace;font-size:12px}
+
+  /* HERO PREVIEW */
+  .hero-preview{background:linear-gradient(135deg,var(--brand-primary) 0%,#1E5080 100%);border-radius:var(--radius-xl);padding:32px 28px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px}
+  .hero-preview::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.04)}
+  .hero-preview::after{content:'';position:absolute;bottom:-30px;left:60px;width:140px;height:140px;border-radius:50%;background:rgba(244,162,97,0.12)}
+  .hero-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:8px;position:relative}
+  .hero-title em{color:var(--brand-accent);font-style:normal}
+  .hero-sub{font-size:13px;opacity:.75;margin-bottom:20px;line-height:1.6;position:relative;max-width:380px}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+  .hero-btn-p{background:var(--brand-accent);color:#fff;padding:11px 22px;border-radius:var(--radius-md);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;border:none;cursor:pointer}
+  .hero-btn-s{background:rgba(255,255,255,0.12);color:#fff;padding:10px 20px;border-radius:var(--radius-md);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;border:1.5px solid rgba(255,255,255,0.25);cursor:pointer}
+
+  /* TOAST */
+  .toast{padding:12px 16px;border-radius:var(--radius-md);font-size:13px;display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:500}
+  .toast-success{background:#D4F4E8;color:#1A6B45;border-left:3px solid #2D9B6F}
+  .toast-error{background:#FAD7D5;color:#8B1A1A;border-left:3px solid var(--brand-danger)}
+  .toast-info{background:#D6EBF7;color:#0D5C8B;border-left:3px solid #2A6496}
+  .toast-warning{background:#FEF0D9;color:#9A5B00;border-left:3px solid var(--brand-warning)}
+
+  @media(max-width:600px){
+    .auth-wrap{flex-direction:column}
+    .auth-side{flex:none;min-height:auto}
+    .two-col,.three-col,.four-col{grid-template-columns:1fr}
+  }
+</style>
+
+<div style="padding:0 2px 32px">
+
+  <div class="nav" id="nav">
+    <button class="active" onclick="show('colors')">Colors</button>
+    <button onclick="show('typography')">Typography</button>
+    <button onclick="show('buttons')">Buttons</button>
+    <button onclick="show('cards')">Cards</button>
+    <button onclick="show('forms')">Forms</button>
+    <button onclick="show('auth')">Sign In / Register</button>
+    <button onclick="show('navbar')">Navbar & Menu</button>
+    <button onclick="show('alerts')">Alerts</button>
+    <button onclick="show('hero')">Hero Section</button>
+    <button onclick="show('specs')">CSS Tokens</button>
+  </div>
+
+  <!-- COLORS -->
+  <div class="section active" id="colors">
+    <p class="page-title">Color System</p>
+    <p class="page-sub">A trustworthy academic blue as the primary, warm amber as the accent, and clean neutrals for content hierarchy.</p>
+
+    <p class="section-label">Primary Palette</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#1A3C5E"></div><div class="swatch-info"><div class="swatch-name">Brand Primary</div><div class="swatch-hex">#1A3C5E</div><div class="swatch-use">Nav, headings, CTA</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#2A6496"></div><div class="swatch-info"><div class="swatch-name">Brand Secondary</div><div class="swatch-hex">#2A6496</div><div class="swatch-use">Hover states, links</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F4A261"></div><div class="swatch-info"><div class="swatch-name">Accent Amber</div><div class="swatch-hex">#F4A261</div><div class="swatch-use">CTAs, highlights</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#EAF4FF"></div><div class="swatch-info"><div class="swatch-name">Brand Light</div><div class="swatch-hex">#EAF4FF</div><div class="swatch-use">Backgrounds, icons</div></div></div>
+    </div>
+
+    <p class="section-label">Semantic Colors</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#2D9B6F"></div><div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#2D9B6F</div><div class="swatch-use">Order complete, paid</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#C0392B"></div><div class="swatch-info"><div class="swatch-name">Danger</div><div class="swatch-hex">#C0392B</div><div class="swatch-use">Errors, delete, overdue</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E67E22"></div><div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#E67E22</div><div class="swatch-use">Deadline warning</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#2A6496"></div><div class="swatch-info"><div class="swatch-name">Info</div><div class="swatch-hex">#2A6496</div><div class="swatch-use">Status updates, notes</div></div></div>
+    </div>
+
+    <p class="section-label">Neutrals</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#F7F8FA"></div><div class="swatch-info"><div class="swatch-name">Gray 100</div><div class="swatch-hex">#F7F8FA</div><div class="swatch-use">Page background</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E8ECF0"></div><div class="swatch-info"><div class="swatch-name">Gray 200</div><div class="swatch-hex">#E8ECF0</div><div class="swatch-use">Borders, dividers</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#A0ADB8"></div><div class="swatch-info"><div class="swatch-name">Gray 400</div><div class="swatch-hex">#A0ADB8</div><div class="swatch-use">Placeholders, hints</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#5C6B7A"></div><div class="swatch-info"><div class="swatch-name">Gray 600</div><div class="swatch-hex">#5C6B7A</div><div class="swatch-use">Body text, labels</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1E2A35"></div><div class="swatch-info"><div class="swatch-name">Gray 800</div><div class="swatch-hex">#1E2A35</div><div class="swatch-use">Headings, bold text</div></div></div>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="section" id="typography">
+    <p class="page-title">Typography</p>
+    <p class="page-sub">Playfair Display for headings (trust + authority), DM Sans for UI text (clean + readable).</p>
+    <div class="card">
+      <div class="type-sample">
+        <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--brand-primary)">Get Your Assignment Done</div>
+        <div class="type-meta">Playfair Display 700 · 36px · Page Hero H1</div>
+      </div>
+      <div class="type-sample">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:var(--brand-primary)">Our Writing Services</div>
+        <div class="type-meta">Playfair Display 600 · 26px · Section H2</div>
+      </div>
+      <div class="type-sample">
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--brand-gray-800)">Essay Writing</div>
+        <div class="type-meta">Playfair Display 600 · 20px · Card H3</div>
+      </div>
+      <div class="type-sample">
+        <div style="font-family:'DM Sans',sans-serif;font-size:16px;font-weight:400;color:var(--brand-gray-600);line-height:1.7">Our expert writers deliver high-quality, plagiarism-free assignments tailored to your academic requirements and deadline.</div>
+        <div class="type-meta">DM Sans 400 · 16px · Body paragraph</div>
+      </div>
+      <div class="type-sample">
+        <div style="font-family:'DM Sans',sans-serif;font-size:14px;font-weight:400;color:var(--brand-gray-600)">Order status · Deadline: 3 days · Subject: Computer Science</div>
+        <div class="type-meta">DM Sans 400 · 14px · UI labels & metadata</div>
+      </div>
+      <div class="type-sample">
+        <div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--brand-gray-400);text-transform:uppercase;letter-spacing:.08em">SERVICES</div>
+        <div class="type-meta">DM Sans 500 · 12px uppercase · Section labels</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="section" id="buttons">
+    <p class="page-title">Button System</p>
+    <p class="page-sub">Consistent interaction patterns for all actions across the platform.</p>
+
+    <div class="card">
+      <p class="section-label" style="margin-top:0">Variants</p>
+      <div class="btn-grid">
+        <button class="btn btn-primary">Place Order</button>
+        <button class="btn btn-secondary">View Sample</button>
+        <button class="btn btn-accent">Get Quote</button>
+        <button class="btn btn-ghost">Learn More</button>
+        <button class="btn btn-danger">Cancel Order</button>
+      </div>
+
+      <p class="section-label">Sizes</p>
+      <div class="btn-grid">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
+
+      <p class="section-label">Shapes</p>
+      <div class="btn-grid">
+        <button class="btn btn-primary btn-pill">Order Now</button>
+        <button class="btn btn-secondary btn-pill">Browse Services</button>
+        <button class="btn btn-icon">✏️</button>
+        <button class="btn btn-icon">📄</button>
+        <button class="btn btn-icon" style="background:#FAD7D5;color:var(--brand-danger);border-color:#FAD7D5">🗑</button>
+      </div>
+
+      <p class="section-label">States</p>
+      <div class="btn-grid">
+        <button class="btn btn-primary" disabled style="opacity:.45;cursor:not-allowed">Disabled</button>
+        <button class="btn btn-primary" style="background:var(--brand-secondary)">Hovered</button>
+        <button class="btn btn-primary" style="display:inline-flex;align-items:center;gap:8px">
+          <span style="width:14px;height:14px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;display:inline-block"></span>
+          Loading…
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="section" id="cards">
+    <p class="page-title">Card Components</p>
+    <p class="page-sub">Reusable card patterns for services, orders, stats, and team profiles.</p>
+
+    <p class="section-label">Service Cards</p>
+    <div class="three-col">
+      <div class="service-card">
+        <div class="icon-box">✍️</div>
+        <h3>Essay Writing</h3>
+        <p>Custom essays written by subject-matter experts to your exact specifications.</p>
+        <div class="price">From $12 / page</div>
+      </div>
+      <div class="service-card">
+        <div class="icon-box">📊</div>
+        <h3>Research Papers</h3>
+        <p>Well-researched academic papers with proper citations and formatting.</p>
+        <div class="price">From $15 / page</div>
+      </div>
+      <div class="service-card">
+        <div class="icon-box">💻</div>
+        <h3>Coding Help</h3>
+        <p>Programming assignments in Python, Java, C++, and more.</p>
+        <div class="price">From $25 / task</div>
+      </div>
+    </div>
+
+    <p class="section-label">Order Status Cards</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="order-card">
+        <div class="avatar">AH</div>
+        <div class="info">
+          <div class="title">Business Management Essay — 2500 words</div>
+          <div class="meta">Placed 2 days ago · Due in 1 day</div>
+        </div>
+        <span class="badge badge-warning">In Progress</span>
+      </div>
+      <div class="order-card">
+        <div class="avatar">MK</div>
+        <div class="info">
+          <div class="title">Python Data Analysis Assignment</div>
+          <div class="meta">Placed 5 days ago · Delivered</div>
+        </div>
+        <span class="badge badge-success">Completed</span>
+      </div>
+      <div class="order-card">
+        <div class="avatar">SR</div>
+        <div class="info">
+          <div class="title">Marketing Research Paper — APA Format</div>
+          <div class="meta">Placed 1 hour ago · Due in 3 days</div>
+        </div>
+        <span class="badge badge-info">Pending Review</span>
+      </div>
+    </div>
+
+    <p class="section-label">Stat Cards</p>
+    <div class="four-col">
+      <div class="stat-card">
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-val">1,248</div>
+        <div class="stat-change">↑ 12% this month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Writers</div>
+        <div class="stat-val">84</div>
+        <div class="stat-change">↑ 3 new this week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avg. Rating</div>
+        <div class="stat-val">4.9★</div>
+        <div class="stat-change" style="color:var(--brand-gray-400)">Based on 3,200 reviews</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">On-Time Rate</div>
+        <div class="stat-val">98.4%</div>
+        <div class="stat-change">↑ 0.3% vs last month</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMS -->
+  <div class="section" id="forms">
+    <p class="page-title">Form Elements</p>
+    <p class="page-sub">Clean, accessible inputs for order forms, search, and profile settings.</p>
+    <div class="two-col">
+      <div class="card">
+        <p style="font-family:'Playfair Display',serif;font-size:17px;color:var(--brand-primary);margin-bottom:18px">Place New Order</p>
+        <div class="form-group">
+          <label class="form-label">Assignment Type</label>
+          <select class="form-input"><option>Essay Writing</option><option>Research Paper</option><option>Coding Help</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject / Topic</label>
+          <input class="form-input" placeholder="e.g. Business Management" />
+          <div class="form-hint">Be as specific as possible</div>
+        </div>
+        <div class="two-col" style="gap:12px">
+          <div class="form-group">
+            <label class="form-label">Word Count</label>
+            <input class="form-input" placeholder="e.g. 2500" type="number" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Deadline</label>
+            <input class="form-input" type="date" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input error" value="invalid-email" />
+          <div class="form-error">Please enter a valid email address</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Additional Instructions</label>
+          <textarea class="form-input" rows="3" placeholder="Formatting style, sources required…" style="resize:vertical"></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center">Get Instant Quote →</button>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <p style="font-size:13px;font-weight:500;color:var(--brand-gray-600);margin-bottom:12px">Search Orders</p>
+          <div style="position:relative">
+            <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px">🔍</span>
+            <input class="form-input" placeholder="Search by subject, order ID…" style="padding-left:36px" />
+          </div>
+        </div>
+        <div class="card">
+          <p style="font-size:13px;font-weight:500;color:var(--brand-gray-600);margin-bottom:12px">Filter by Status</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--brand-gray-600);cursor:pointer"><input type="checkbox" checked> All Orders</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--brand-gray-600);cursor:pointer"><input type="checkbox"> In Progress</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--brand-gray-600);cursor:pointer"><input type="checkbox"> Completed</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--brand-gray-600);cursor:pointer"><input type="checkbox"> Revision</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH -->
+  <div class="section" id="auth">
+    <p class="page-title">Sign In & Register</p>
+    <p class="page-sub">Two-panel layout with brand sidebar and clean form.</p>
+
+    <p class="section-label">Sign In Page</p>
+    <div class="auth-wrap">
+      <div class="auth-side">
+        <div>
+          <div style="font-size:22px;margin-bottom:16px">📚</div>
+          <h2>Welcome Back</h2>
+          <p>Sign in to track your orders, chat with writers, and access your documents.</p>
+        </div>
+        <div>
+          <div class="feature"><span class="brand-dot"></span>24/7 expert support</div>
+          <div class="feature"><span class="brand-dot"></span>Plagiarism-free guarantee</div>
+          <div class="feature"><span class="brand-dot"></span>On-time delivery</div>
+        </div>
+      </div>
+      <div class="auth-form">
+        <h3>Sign In</h3>
+        <p>Don't have an account? <a class="link" href="#">Register free</a></p>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" placeholder="••••••••" />
+          <div style="text-align:right;margin-top:4px"><a class="link" href="#" style="font-size:12px">Forgot password?</a></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:12px">Sign In →</button>
+        <div class="auth-divider">or continue with</div>
+        <button class="social-btn">🌐 Continue with Google</button>
+      </div>
+    </div>
+
+    <p class="section-label" style="margin-top:28px">Register Page</p>
+    <div class="auth-wrap">
+      <div class="auth-side" style="background:var(--brand-accent)">
+        <div>
+          <div style="font-size:22px;margin-bottom:16px">✨</div>
+          <h2>Start Stress-Free</h2>
+          <p>Join 50,000+ students who trust us with their academic success.</p>
+        </div>
+        <div>
+          <div class="feature"><span class="brand-dot" style="background:#fff"></span>Free revisions included</div>
+          <div class="feature"><span class="brand-dot" style="background:#fff"></span>Secure payment</div>
+          <div class="feature"><span class="brand-dot" style="background:#fff"></span>100% confidential</div>
+        </div>
+      </div>
+      <div class="auth-form">
+        <h3>Create Account</h3>
+        <p>Already registered? <a class="link" href="#">Sign in</a></p>
+        <div class="two-col" style="gap:12px">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" placeholder="Ali" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" placeholder="Khan" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" placeholder="Create a strong password" />
+          <div class="form-hint">Minimum 8 characters</div>
+        </div>
+        <button class="btn btn-accent" style="width:100%;justify-content:center">Create Free Account →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <div class="section" id="navbar">
+    <p class="page-title">Navigation & User Menu</p>
+    <p class="page-sub">Sticky top navbar with logo, links, and user account menu.</p>
+
+    <p class="section-label">Logged-Out Navbar</p>
+    <div class="site-nav">
+      <div class="logo">Assign<span>Pro</span></div>
+      <ul class="nav-links">
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Reviews</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="btn btn-ghost btn-sm">Sign In</button>
+        <button class="btn btn-primary btn-sm">Order Now</button>
+      </div>
+    </div>
+
+    <p class="section-label">Logged-In Navbar</p>
+    <div class="site-nav">
+      <div class="logo">Assign<span>Pro</span></div>
+      <ul class="nav-links">
+        <li><a href="#" style="color:var(--brand-primary);font-weight:500">Dashboard</a></li>
+        <li><a href="#">My Orders</a></li>
+        <li><a href="#">Services</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="btn btn-accent btn-sm">+ New Order</button>
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--brand-primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;cursor:pointer">AK</div>
+      </div>
+    </div>
+
+    <p class="section-label">User Dropdown Menu (Logout)</p>
+    <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+      <div class="user-menu">
+        <div class="user-menu-header">
+          <div class="user-menu-name">Ali Khan</div>
+          <div class="user-menu-email">ali@email.com</div>
+        </div>
+        <div class="menu-item">👤 My Profile</div>
+        <div class="menu-item">📋 My Orders</div>
+        <div class="menu-item">📩 Messages</div>
+        <div class="menu-item">💳 Billing</div>
+        <div class="menu-sep"></div>
+        <div class="menu-item">⚙️ Settings</div>
+        <div class="menu-sep"></div>
+        <div class="menu-item danger">⬡ Sign Out</div>
+      </div>
+      <div style="flex:1;min-width:200px">
+        <div class="card">
+          <p style="font-size:13px;font-weight:500;color:var(--brand-gray-600);margin-bottom:8px">Design notes</p>
+          <div class="spec-row"><span class="spec-key">Trigger</span><span class="spec-val">avatar click</span></div>
+          <div class="spec-row"><span class="spec-key">Alignment</span><span class="spec-val">right-aligned</span></div>
+          <div class="spec-row"><span class="spec-key">Close on</span><span class="spec-val">outside click / Esc</span></div>
+          <div class="spec-row"><span class="spec-key">Logout color</span><span class="spec-val">#C0392B</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="section" id="alerts">
+    <p class="page-title">Alerts & Toasts</p>
+    <p class="page-sub">Feedback messages for order confirmations, errors, and status updates.</p>
+
+    <div class="card">
+      <p class="section-label" style="margin-top:0">Toast Notifications</p>
+      <div class="toast toast-success">✅ Your order has been placed successfully. We'll assign a writer shortly.</div>
+      <div class="toast toast-error">❌ Payment failed. Please check your card details and try again.</div>
+      <div class="toast toast-info">ℹ️ Your writer has submitted a draft for your review.</div>
+      <div class="toast toast-warning">⚠️ Deadline in 6 hours — please confirm requirements with your writer.</div>
+
+      <p class="section-label">Status Badges</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <span class="badge badge-success">Completed</span>
+        <span class="badge badge-warning">In Progress</span>
+        <span class="badge badge-info">Pending Review</span>
+        <span class="badge badge-danger">Revision Requested</span>
+        <span class="badge" style="background:var(--brand-gray-200);color:var(--brand-gray-600)">Draft</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="section" id="hero">
+    <p class="page-title">Hero Section</p>
+    <p class="page-sub">The first impression — bold headline, clear value prop, and two CTAs.</p>
+    <div class="hero-preview">
+      <div class="hero-title">Expert Help for Every <em>Assignment</em></div>
+      <p class="hero-sub">Get plagiarism-free essays, research papers, and coding assignments delivered on time by verified academic writers.</p>
+      <div class="hero-actions">
+        <button class="hero-btn-p">Order Now — It's Fast</button>
+        <button class="hero-btn-s">View Sample Work</button>
+      </div>
+    </div>
+
+    <div class="four-col">
+      <div class="stat-card" style="text-align:center">
+        <div class="stat-label">Happy Students</div>
+        <div class="stat-val">50K+</div>
+      </div>
+      <div class="stat-card" style="text-align:center">
+        <div class="stat-label">Subjects Covered</div>
+        <div class="stat-val">200+</div>
+      </div>
+      <div class="stat-card" style="text-align:center">
+        <div class="stat-label">On-Time Rate</div>
+        <div class="stat-val">98%</div>
+      </div>
+      <div class="stat-card" style="text-align:center">
+        <div class="stat-label">Avg. Rating</div>
+        <div class="stat-val">4.9★</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPECS -->
+  <div class="section" id="specs">
+    <p class="page-title">CSS Design Tokens</p>
+    <p class="page-sub">Copy these variables into your <code>:root</code> for consistent styling across every page.</p>
+    <div class="card">
+      <div class="code-block">
+<span class="cm">/* === AssignPro Design Tokens === */</span>
+
+<span class="kw">:root</span> {
+  <span class="cm">/* Colors */</span>
+  <span class="kw">--brand-primary</span>:     <span class="str">#1A3C5E</span>;
+  <span class="kw">--brand-secondary</span>:   <span class="str">#2A6496</span>;
+  <span class="kw">--brand-accent</span>:      <span class="str">#F4A261</span>;
+  <span class="kw">--brand-light</span>:       <span class="str">#EAF4FF</span>;
+  <span class="kw">--brand-success</span>:     <span class="str">#2D9B6F</span>;
+  <span class="kw">--brand-danger</span>:      <span class="str">#C0392B</span>;
+  <span class="kw">--brand-warning</span>:     <span class="str">#E67E22</span>;
+
+  <span class="cm">/* Neutrals */</span>
+  <span class="kw">--gray-100</span>:          <span class="str">#F7F8FA</span>;
+  <span class="kw">--gray-200</span>:          <span class="str">#E8ECF0</span>;
+  <span class="kw">--gray-400</span>:          <span class="str">#A0ADB8</span>;
+  <span class="kw">--gray-600</span>:          <span class="str">#5C6B7A</span>;
+  <span class="kw">--gray-800</span>:          <span class="str">#1E2A35</span>;
+
+  <span class="cm">/* Typography */</span>
+  <span class="kw">--font-display</span>: <span class="str">'Playfair Display', serif</span>;
+  <span class="kw">--font-body</span>:    <span class="str">'DM Sans', sans-serif</span>;
+
+  <span class="cm">/* Spacing */</span>
+  <span class="kw">--radius-sm</span>:         <span class="str">6px</span>;
+  <span class="kw">--radius-md</span>:         <span class="str">10px</span>;
+  <span class="kw">--radius-lg</span>:         <span class="str">16px</span>;
+  <span class="kw">--radius-xl</span>:         <span class="str">24px</span>;
+
+  <span class="cm">/* Shadows */</span>
+  <span class="kw">--shadow-sm</span>: <span class="str">0 1px 4px rgba(26,60,94,0.10)</span>;
+  <span class="kw">--shadow-md</span>: <span class="str">0 4px 16px rgba(26,60,94,0.13)</span>;
+  <span class="kw">--shadow-lg</span>: <span class="str">0 8px 32px rgba(26,60,94,0.16)</span>;
+}</div>
+    </div>
+
+    <div class="card">
+      <p style="font-size:13px;font-weight:500;color:var(--brand-gray-600);margin-bottom:12px">Google Fonts Import</p>
+      <div class="code-block"><span class="str">@import url</span>(<span class="str">'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap'</span>);</div>
+    </div>
+
+    <div class="card">
+      <p style="font-size:13px;font-weight:500;color:var(--brand-gray-600);margin-bottom:12px">Border Radius Rules</p>
+      <div class="spec-row"><span class="spec-key">Buttons (small)</span><span class="spec-val">--radius-sm (6px)</span></div>
+      <div class="spec-row"><span class="spec-key">Buttons (default), Inputs, Badges</span><span class="spec-val">--radius-md (10px)</span></div>
+      <div class="spec-row"><span class="spec-key">Cards, Dropdowns, Modals</span><span class="spec-val">--radius-lg (16px)</span></div>
+      <div class="spec-row"><span class="spec-key">Hero section, Page wrappers</span><span class="spec-val">--radius-xl (24px)</span></div>
+      <div class="spec-row"><span class="spec-key">Pill buttons, Avatars, Tags</span><span class="spec-val">border-radius: 100px</span></div>
+    </div>
+  </div>
+
+</div>
+
+<style>
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns=[...document.querySelectorAll('#nav button')];
+  const labels={colors:'Colors',typography:'Typography',buttons:'Buttons',cards:'Cards',forms:'Forms',auth:'Sign In / Register',navbar:'Navbar & Menu',alerts:'Alerts',hero:'Hero Section',specs:'CSS Tokens'};
+  btns.forEach(b=>{if(b.textContent===labels[id])b.classList.add('active')});
+}
+</script>
