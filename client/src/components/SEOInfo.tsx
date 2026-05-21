@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Product } from "../../types/domain";
+import type { Product } from "../types/domain";
 
 interface SEOData {
   pageTitle: string;
@@ -72,7 +72,6 @@ export const SEOInfo = ({ product, seo, onUpdate, onGenerate, isLoading }: SEOIn
 
   const renderField = (label: string, field: string, value: string, maxLength?: number) => {
     const isEditing = editingField === field;
-    const isShort = !value || value.length < 60;
     
     return (
       <div key={field} className="seo-field-item">

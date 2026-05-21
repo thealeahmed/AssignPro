@@ -22,10 +22,16 @@ export default defineConfig({
     // Code splitting strategy
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'ui-vendor': ['lucide-react', 'recharts'],
-          'stripe-vendor': ['@stripe/react-stripe-js', 'stripe'],
+        manualChunks(id) {
+          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router-dom')) {
+            return 'react-vendor';
+          }
+          if (id.includes('node_modules/lucide-react') || id.includes('node_modules/recharts')) {
+            return 'ui-vendor';
+          }
+          if (id.includes('node_modules/@stripe/react-stripe-js') || id.includes('node_modules/stripe')) {
+            return 'stripe-vendor';
+          }
         },
       },
     },

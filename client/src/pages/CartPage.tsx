@@ -41,7 +41,6 @@ export const CartPage = () => {
   const [loading, setLoading] = useState(false);
   const [showCheckout, setShowCheckout] = useState(false);
   const [checkoutStep, setCheckoutStep] = useState<"info" | "files" | "payment">("info"); // Checkout step
-  const [paymentIntentId, setPaymentIntentId] = useState<string | null>(null);
   const [orderId, setOrderId] = useState<string | null>(null);
   const [requirementFiles, setRequirementFiles] = useState<any[]>([]);
   const [formData, setFormData] = useState({
@@ -129,7 +128,6 @@ export const CartPage = () => {
     setShowCheckout(false);
     setCheckoutStep("info");
     setOrderId(null);
-    setPaymentIntentId(null);
     setRequirementFiles([]);
     setFormData({ 
       fullName: user?.name || "", 

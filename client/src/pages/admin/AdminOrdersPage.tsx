@@ -121,7 +121,7 @@ export const AdminOrdersPage = () => {
                     Order ID
                   </div>
                   <div style={{ fontSize: "10px", color: "var(--brand-gray-400)", fontWeight: 500 }}>
-                    {new Date(o.createdAt).toLocaleDateString()}
+                    {o.createdAt ? new Date(o.createdAt).toLocaleDateString() : "N/A"}
                   </div>
                 </div>
                 <div style={{ fontSize: "14px", fontFamily: "'JetBrains Mono', monospace", color: "var(--brand-primary)", fontWeight: 600 }}>

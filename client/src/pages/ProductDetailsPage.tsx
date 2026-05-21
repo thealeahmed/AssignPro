@@ -43,6 +43,24 @@ export const ProductDetailsPage = () => {
   const ogTags = seo.openGraphTags || {};
   const twitterTags = seo.twitterCardTags || {};
 
+  const getCategoryInfo = (category?: string) => {
+    const defaultInfo = { emoji: "📝", gradient: "linear-gradient(135deg,#eef2ff,#e0e7ff)", color: "#3b82f6" };
+    if (!category) return defaultInfo;
+    const lower = category.toLowerCase();
+    if (lower.includes("it")) return { emoji: "💻", gradient: "linear-gradient(135deg,#eff6ff,#dbeafe)", color: "#3b82f6" };
+    if (lower.includes("engineering")) return { emoji: "⚙️", gradient: "linear-gradient(135deg,#ecfdf5,#d1fae5)", color: "#10b981" };
+    if (lower.includes("business")) return { emoji: "📊", gradient: "linear-gradient(135deg,#fffbeb,#fef3c7)", color: "#f59e0b" };
+    if (lower.includes("law")) return { emoji: "⚖️", gradient: "linear-gradient(135deg,#eef2ff,#e0e7ff)", color: "#6366f1" };
+    if (lower.includes("medical") || lower.includes("health")) return { emoji: "🏥", gradient: "linear-gradient(135deg,#fef2f2,#fee2e2)", color: "#ef4444" };
+    return defaultInfo;
+  };
+
+  const categoryInfo = getCategoryInfo(product.category);
+  const stock = product.stock ?? 0;
+  const stockPercentage = Math.min(100, Math.max(0, stock));
+  const stockColor = stock > 10 ? "#10b981" : stock > 0 ? "#f59e0b" : "#ef4444";
+  const stockStatus = stock > 10 ? "In Stock" : stock > 0 ? "Low Stock" : "Out of Stock";
+
   // JSON-LD Structured Data for Google
   const structuredData = seo.schemaMarkup || {
     "@context": "https://schema.org",

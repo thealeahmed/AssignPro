@@ -14,7 +14,7 @@ import { AdminUsersPage } from "./pages/admin/AdminUsersPage";
 import { AdminOrdersPage } from "./pages/admin/AdminOrdersPage";
 import { AdminRoute, ProtectedRoute } from "./components/RouteGuards";
 import { ChatbotWidget } from "./components/ChatbotWidget";
-import AnalyticsDashboard from "./pages/admin/AnalyticsDashboard";
+import AnalyticsDashboard from "./pages/admin/AnalyticsDashboard.jsx";
 
 
 const App = () => (

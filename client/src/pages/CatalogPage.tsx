@@ -20,7 +20,7 @@ const getCategoryInfo = (category: string | undefined) => {
 };
 
 export const CatalogPage = () => {
-  const { user, token } = useAuth();
+  const { user } = useAuth();
   const toast = useToast();
   const [products, setProducts] = useState<Product[]>([]);
   const [savedItems, setSavedItems] = useState<Set<string>>(new Set());
@@ -37,7 +37,7 @@ export const CatalogPage = () => {
 
   const addWishlist = async (productId: string) => {
     if (!user) {
-      toast.show("Please login to save items", "error");
+      toast.warning("Please login to save items", "error");
       return;
     }
     try {
@@ -48,27 +48,27 @@ export const CatalogPage = () => {
           next.delete(productId);
           return next;
         });
-        toast.show("Removed from wishlist", "success");
+        toast.success("Removed from wishlist", "success");
       } else {
         await api.post("/users/me/wishlist/add", { productId });
         setSavedItems(prev => new Set(prev).add(productId));
-        toast.show("Added to wishlist", "success");
+        toast.success("Added to wishlist", "success");
       }
     } catch (err) {
-      toast.show("Failed to update wishlist", "error");
+      toast.error("Failed to update wishlist", "error");
     }
   };
 
   const addCart = async (productId: string) => {
     if (!user) {
-      toast.show("Please login to add items to cart", "error");
+      toast.warning("Please login to add items to cart", "error");
       return;
     }
     try {
       await api.post("/cart/add", { productId, quantity: 1 });
-      toast.show("Added to cart", "success");
+      toast.success("Added to cart", "success");
     } catch (err) {
-      toast.show("Failed to add to cart", "error");
+      toast.error("Failed to add to cart", "error");
     }
   };
 

@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { api } from "../api";
-import { useToast } from "./Toast";
 
 declare global {
   interface Window {
@@ -22,7 +21,6 @@ export const StripePaymentForm = ({ amount, onSuccess, onError, loading = false 
   const stripeRef = useRef<any>(null);
   const elementsRef = useRef<any>(null);
   const cardRef = useRef<any>(null);
-  const toast = useToast();
 
   useEffect(() => {
     // Load Stripe.js from CDN
@@ -68,7 +66,7 @@ export const StripePaymentForm = ({ amount, onSuccess, onError, loading = false 
         }
       });
       cardElement.mount("#card-element");
-      cardElement.on("change", (event) => {
+      cardElement.on("change", (event: any) => {
         if (event.error) {
           setCardError(event.error.message);
         } else {
